@@ -1,0 +1,9 @@
+PASSO 4 - O FORMULARIO (so depois dos passos 1, 2 e 3)
+
+Crie pelo NetBeans: botao direito no pacote "telas" > New > JFrame Form > nome: TelaFarmacia
+Depois: botao direito no projeto > Properties > Run > Main Class > telas.TelaFarmacia
+
+Use o TelaLoja da Aula 14 como modelo:
+  - duas listas: ArrayList<Produto> e ArrayList<Fornecedor>
+  - buscarProduto(String codigo) e buscarFornecedor(String cnpj)
+    ATENCAO: sao String -> compare com .equals(), nao com ==

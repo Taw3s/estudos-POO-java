@@ -1,0 +1,244 @@
+Exercício de Reforço – Farmácia 
+
+Enunciado 
+
+Uma farmácia precisa de um sistema para gerenciar o estoque de seus produtos. Ela vende remédios e cosméticos, controla a quantidade de cada produto em estoque e calcula o preço de venda a partir do preço pago ao fornecedor: 
+
+    remédio: preço do fornecedor + 20%; 
+
+    cosmético: preço do fornecedor + 30%. 
+
+Todo produto tem código, descrição, preço do fornecedor e o seu estoque. O remédio guarda também o princípio ativo e se exige receita; o cosmético guarda a marca e o tipo de pele indicado. Não faz sentido cadastrar um "produto genérico": todo produto é um remédio ou um cosmético. 
+
+A farmácia também cadastra os fornecedores, com CNPJ, nome e telefone. Cada fornecedor tem a lista dos produtos que fornece. Os produtos são cadastrados na farmácia e depois associados ao fornecedor; se o fornecedor deixar de existir no sistema, os produtos continuam existindo. A lista começa vazia quando o fornecedor é criado e não é recebida no construtor. 
+
+O fornecedor deve oferecer: 
+
+    adicionarProduto(Produto p): acrescenta um produto à sua lista; 
+
+    retornarProdutos(): retorna uma String com a linhaDeRelatorio() de todos os produtos do fornecedor, uma por linha. Se a lista estiver vazia, informa que o fornecedor não tem produtos cadastrados; 
+
+    linhaDeRelatorio(): retorna CNPJ, nome, telefone e a quantidade de produtos fornecidos, em uma única linha. 
+
+Os remédios e os cosméticos complementam a linhaDeRelatorio() de Produto, indicando o tipo do produto e as informações próprias de cada um. 
+
+No formulário, deve ser possível cadastrar fornecedores e produtos; associar um produto a um fornecedor, pesquisando-os pelo código e pelo CNPJ; dar entrada e saída no estoque de um produto, mostrando a mensagem retornada pelo estoque; imprimir os produtos de um fornecedor; e listar os produtos com quantidade igual ou abaixo da mínima. 
+
+Todos os atributos devem ser encapsulados e cada classe deve ter construtor parametrizado e toString(). 
+
+Exemplo de saída de retornarProdutos(): 
+
+Remédio | 001 | Dipirona 500mg | Estoque: 25 | Preço de venda: R$ 12,00 | Princípio ativo: dipirona | Receita: não 
+
+Cosmético | 002 | Protetor Solar FPS 50 | Estoque: 8 | Preço de venda: R$ 52,00 | Marca: SolBem | Pele: oleosa 
+
+ 
+
+ 
+ 
+
+Classes fornecidas 
+
+public class EstoqueDoProduto { 
+
+    private int quantidade; 
+
+    private int quantidadeMinima; 
+
+ 
+
+    public EstoqueDoProduto() { 
+
+        this.quantidade = 0; 
+
+        this.quantidadeMinima = 10; 
+
+    } 
+
+ 
+
+    public int getQuantidade() { 
+
+        return quantidade; 
+
+    } 
+
+ 
+
+    public int getQuantidadeMinima() { 
+
+        return quantidadeMinima; 
+
+    } 
+
+ 
+
+    public void setQuantidadeMinima(int quantidadeMinima) { 
+
+        this.quantidadeMinima = quantidadeMinima; 
+
+    } 
+
+ 
+
+    public void aumentarQuantidade(int quantidade) { 
+
+        this.quantidade += quantidade; 
+
+    } 
+
+ 
+
+    public String diminuirQuantidade(int quantidade) { 
+
+        if (quantidade <= this.quantidade) { 
+
+            this.quantidade -= quantidade; 
+
+            if (this.quantidade == 0) 
+
+                return "Quantidade retirada! Estoque esgotado!"; 
+
+            else if (this.quantidade == quantidadeMinima) 
+
+                return "Quantidade retirada! Quantidade mínima atingida!!"; 
+
+            else if (this.quantidade < quantidadeMinima) 
+
+                return "Quantidade retirada! Quantidade abaixo da mínima!!"; 
+
+            else 
+
+                return "Quantidade retirada!"; 
+
+        } 
+
+        return "Quantidade insuficiente em estoque."; 
+
+    } 
+
+ 
+
+    @Override 
+
+    public String toString() { 
+
+        return "EstoqueDoProduto{" + "quantidade=" + quantidade 
+
+                + ", quantidadeMinima=" + quantidadeMinima + '}'; 
+
+    } 
+
+} 
+
+ 
+
+public abstract class Produto { 
+
+    private String codigo; 
+
+    private String descricao; 
+
+    private double precoFornecedor; 
+
+    private EstoqueDoProduto estoque; 
+
+ 
+
+    public Produto(String codigo, String descricao, double precoFornecedor) { 
+
+        this.codigo = codigo; 
+
+        this.descricao = descricao; 
+
+        this.precoFornecedor = precoFornecedor; 
+
+        this.estoque = new EstoqueDoProduto(); 
+
+    } 
+
+ 
+
+    public String getCodigo() { 
+
+        return codigo; 
+
+    } 
+
+ 
+
+    public void setCodigo(String codigo) { 
+
+        this.codigo = codigo; 
+
+    } 
+
+ 
+
+    public String getDescricao() { 
+
+        return descricao; 
+
+    } 
+
+ 
+
+    public void setDescricao(String descricao) { 
+
+        this.descricao = descricao; 
+
+    } 
+
+ 
+
+    public double getPrecoFornecedor() { 
+
+        return precoFornecedor; 
+
+    } 
+
+ 
+
+    public void setPrecoFornecedor(double precoFornecedor) { 
+
+        this.precoFornecedor = precoFornecedor; 
+
+    } 
+
+ 
+
+    public EstoqueDoProduto getEstoque() { 
+
+        return estoque; 
+
+    } 
+
+ 
+
+    public abstract double calcularPrecoVenda(); 
+
+ 
+
+    public String linhaDeRelatorio() { 
+
+        return codigo + " | " + descricao 
+
+                + " | Estoque: " + estoque.getQuantidade() 
+
+                + " | Preço de venda: " + String.format("R$ %.2f", calcularPrecoVenda()); 
+
+    } 
+
+ 
+
+    @Override 
+
+    public String toString() { 
+
+        return "Produto{" + "codigo=" + codigo + ", descricao=" + descricao 
+
+                + ", precoFornecedor=" + precoFornecedor + ", estoque=" + estoque + '}'; 
+
+    } 
+
+} 
